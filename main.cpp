@@ -17,6 +17,12 @@ int main()
 		cout << "무엇을 하시겠습니까? 1 : 공격 / 2 : 방어" << '\n';
 		cin >> Type;
 
+		if (Type < 1 || Type > 2)
+		{
+			cout << "\n잘못된 입력입니다.\n\n";
+			continue;
+		}
+
 		cout << "\n======================================\n\n";
 		float PlayerPercent = (float)(rand() % 100 + 1) / 100.0f;
 		float MonsterPercent = (float)(rand() % 100 + 1) / 100.0f;
