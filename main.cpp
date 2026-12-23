@@ -26,16 +26,10 @@ int main()
 		cout << "\n======================================\n\n";
 		float PlayerPercent = (float)(rand() % 100 + 1) / 100.0f;
 		float MonsterPercent = (float)(rand() % 100 + 1) / 100.0f;
+		float AddtiveEffect = Type == 1 ? 1.0f : 0.5f;
 
 		int prev = MonsterHP;
-		if (Type == 1)
-		{
-			MonsterHP -= (int)(PlayerAttack * PlayerPercent);
-		}
-		else
-		{
-			MonsterHP -= (int)(PlayerAttack * (PlayerPercent * 0.5f));
-		}
+		MonsterHP -= (int)(PlayerAttack * PlayerPercent * AddtiveEffect);
 		MonsterHP = MonsterHP < 0 ? 0 : MonsterHP;
 
 		cout << "플레이어의 공격!\n";
@@ -44,14 +38,7 @@ int main()
 		if (MonsterHP > 0)
 		{
 			int prev = PlayerHP;
-			if (Type == 1)
-			{
-				PlayerHP -= (int)(MonsterAttack * MonsterPercent);
-			}
-			else
-			{
-				PlayerHP -= (int)(MonsterAttack * (MonsterPercent * 0.5f));
-			}
+			PlayerHP -= (int)(MonsterAttack * MonsterPercent * AddtiveEffect);
 			PlayerHP = PlayerHP < 0 ? 0 : PlayerHP;
 
 			cout << "몬스터의 공격!\n";
