@@ -55,28 +55,28 @@ int main()
 		int Key;
 		Key = _getch();
 
-		int nextY = PlayerY, nextX = PlayerX;
+		int NextY = PlayerY, NextX = PlayerX;
 		if (Key == 'W' || Key == 'w')
 		{
-			nextY--;
+			NextY--;
 		}
 		if (Key == 'S' || Key == 's')
 		{
-			nextY++;
+			NextY++;
 		}
 		if (Key == 'A' || Key == 'a')
 		{
-			nextX--;
+			NextX--;
 		}
 		if (Key == 'D' || Key == 'd')
 		{
-			nextX++;
+			NextX++;
 		}
 
-		if (Map[nextY][nextX] != 1)
+		if (Map[NextY][NextX] != 1 && NextY > 0 && NextY < SIZE_Y && NextX > 0 && NextX > SIZE_X)
 		{
-			PlayerY = nextY;
-			PlayerX = nextX;
+			PlayerY = NextY;
+			PlayerX = NextX;
 		}
 
 		system("cls");
