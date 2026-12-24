@@ -12,8 +12,8 @@ int Map[SIZE_Y][SIZE_X] =
 	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
 	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
 	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 1, 1, 0, 0, 0, 1},
+	{1, 0, 0, 0, 1, 1, 0, 0, 0, 1},
 	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
 	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
 	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
@@ -55,21 +55,28 @@ int main()
 		int Key;
 		Key = _getch();
 
-		if ((Key == 'W' || Key == 'w') && PlayerY > 1)
+		int nextY = PlayerY, nextX = PlayerX;
+		if (Key == 'W' || Key == 'w')
 		{
-			PlayerY--;
+			nextY--;
 		}
-		if ((Key == 'S' || Key == 's') && PlayerY < SIZE_Y - 2)
+		if (Key == 'S' || Key == 's')
 		{
-			PlayerY++;
+			nextY++;
 		}
-		if ((Key == 'A' || Key == 'a') && PlayerX > 1)
+		if (Key == 'A' || Key == 'a')
 		{
-			PlayerX--;
+			nextX--;
 		}
-		if ((Key == 'D' || Key == 'd') && PlayerX < SIZE_X - 2)
+		if (Key == 'D' || Key == 'd')
 		{
-			PlayerX++;
+			nextX++;
+		}
+
+		if (Map[nextY][nextX] != 1)
+		{
+			PlayerY = nextY;
+			PlayerX = nextX;
 		}
 
 		system("cls");
