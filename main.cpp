@@ -1,60 +1,80 @@
 #include <iostream>
+#include <conio.h>
+
+#define SIZE_Y 10
+#define SIZE_X 10
+
 using namespace std;
+
+int Map[SIZE_Y][SIZE_X] =
+{
+	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+};
+
+char MapData[10] = { ' ', '#', };
+
+int PlayerY = 1, PlayerX = 1;
+
+void PrintMap()
+{
+	for (int y = 0; y < SIZE_Y; y++)
+	{
+		for (int x = 0; x < SIZE_X; x++)
+		{
+			if (y == PlayerY && x == PlayerX)
+			{
+				cout << 'P';
+			}
+			else
+			{
+				cout << MapData[Map[y][x]];
+			}
+			cout << ' ';
+		}
+		cout << '\n';
+	}
+}
 
 int main()
 {
-	srand((unsigned int)time(nullptr));
+	bool bRunning = true;
 
-	int PlayerHP = 100, PlayerAttack = 30;
-	int MonsterHP = 100, MonsterAttack = 20;
-	int Type = 0;
+	PrintMap();
 
-	while (PlayerHP > 0 && MonsterHP > 0)
+	while (bRunning)
 	{
-		cout << "Player HP : " << PlayerHP << '\n';
-		cout << "Monster HP : " << MonsterHP << "\n\n";
+		int Key;
+		Key = _getch();
 
-		cout << "무엇을 하시겠습니까? 1 : 공격 / 2 : 방어" << '\n';
-		cin >> Type;
-
-		if (Type < 1 || Type > 2)
+		if ((Key == 'W' || Key == 'w') && PlayerY > 1)
 		{
-			cout << "\n잘못된 입력입니다.\n\n";
-			continue;
+			PlayerY--;
+		}
+		if ((Key == 'S' || Key == 's') && PlayerY < SIZE_Y - 2)
+		{
+			PlayerY++;
+		}
+		if ((Key == 'A' || Key == 'a') && PlayerX > 1)
+		{
+			PlayerX--;
+		}
+		if ((Key == 'D' || Key == 'd') && PlayerX < SIZE_X - 2)
+		{
+			PlayerX++;
 		}
 
-		cout << "\n======================================\n\n";
-		float PlayerPercent = (float)(rand() % 100 + 1) / 100.0f;
-		float MonsterPercent = (float)(rand() % 100 + 1) / 100.0f;
-		float AddtiveEffect = Type == 1 ? 1.0f : 0.5f;
+		system("cls");
 
-		int prev = MonsterHP;
-		MonsterHP -= (int)(PlayerAttack * PlayerPercent * AddtiveEffect);
-		MonsterHP = MonsterHP < 0 ? 0 : MonsterHP;
-
-		cout << "플레이어의 공격!\n";
-		cout << "Monster HP : " << prev << " => " << MonsterHP << '\n';
-
-		if (MonsterHP > 0)
-		{
-			int prev = PlayerHP;
-			PlayerHP -= (int)(MonsterAttack * MonsterPercent * AddtiveEffect);
-			PlayerHP = PlayerHP < 0 ? 0 : PlayerHP;
-
-			cout << "몬스터의 공격!\n";
-			cout << "Player HP : " << prev << " => " << PlayerHP << '\n';
-		}
-
-		cout << "\n======================================\n\n";
-	}
-
-	if (PlayerHP > 0)
-	{
-		cout << "승리!";
-	}
-	else
-	{
-		cout << "패배...";
+		PrintMap();
 	}
 
 	return 0;
