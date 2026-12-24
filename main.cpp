@@ -73,7 +73,7 @@ int main()
 			NextX++;
 		}
 
-		if (Map[NextY][NextX] != 1 && NextY > 0 && NextY < SIZE_Y && NextX > 0 && NextX > SIZE_X)
+		if (Map[NextY][NextX] != 1 && NextY > 0 && NextY < SIZE_Y && NextX > 0 && NextX < SIZE_X)
 		{
 			PlayerY = NextY;
 			PlayerX = NextX;
